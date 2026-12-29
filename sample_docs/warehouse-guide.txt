@@ -1,0 +1,7 @@
+Example warehouse operations guide
+
+Purchase orders are reviewed by a supervisor before approval. Goods are received against approved purchase orders.
+
+Inventory counts take place every Friday. Record any stock discrepancy and report it to the warehouse lead.
+
+Sales orders reserve stock when approved. Dispatch staff confirm quantities before fulfilment.
