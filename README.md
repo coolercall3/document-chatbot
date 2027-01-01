@@ -41,6 +41,26 @@ Each citation maps directly to the original file and 1-based line range.
 If a question has insufficient keyword overlap with the indexed text, the
 assistant says it could not find enough evidence instead of inventing a claim.
 
+## Retrieval evaluation
+
+Run a reproducible, offline benchmark against the fictional sample documents:
+
+```bash
+python -m docchat.evaluate --docs sample_docs --cases evaluation/sample_cases.json
+```
+
+The JSON report includes citation-level hit rate@k, mean reciprocal rank (MRR@k),
+and abstention accuracy. Each case labels one exact relevant passage citation
+or `null` when no evidence should be found. A miss contributes zero to MRR;
+unanswerable questions are evaluated separately. Undefined metrics are reported
+as JSON null. The process exits with status 1 if any case fails, or 2 for invalid
+input. Use `--top-k` to compare retrieval depths.
+
+The eight example cases (six answerable, two unanswerable) are a small smoke
+benchmark: all eight pass at k=3, with hit rate, MRR, and abstention accuracy
+of 1.0. These are not general accuracy claims. Add independently labeled
+questions and more difficult queries before comparing other retrieval methods.
+
 ## Architecture
 
 ```text
@@ -79,7 +99,9 @@ docchat/           # Importable code and command-line entry point
   __init__.py
   __main__.py
   retrieval.py    # Data structures, ingestion, chunking, BM25, answer renderer
+  evaluate.py     # Citation-based metrics and regression benchmark CLI
 sample_docs/      # Fictional handbook, warehouse guide and expense policy
+evaluation/       # Labeled fictional benchmark cases
 tests/            # Unit, integration and CLI regression tests
 ```
 
